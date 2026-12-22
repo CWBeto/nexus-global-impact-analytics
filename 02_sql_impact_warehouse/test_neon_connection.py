@@ -38,11 +38,16 @@ def run_health_check() -> int:
         )
         return 1
 
-    # Normalize legacy 'postgres://' scheme if copied from older clients
+    # Normalize URI scheme for SQLAlchemy 2.1+ explicit psycopg2 dialect
     if database_url.startswith("postgres://"):
         database_url = database_url.replace("postgres://", "postgresql://", 1)
 
     parsed = urlparse(database_url)
+    sqlalchemy_url = (
+        database_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+        if database_url.startswith("postgresql://")
+        else database_url
+    )
     masked_host = parsed.hostname or "unknown-host"
     masked_db = (parsed.path or "/").lstrip("/") or "unknown-db"
 
@@ -51,7 +56,7 @@ def run_health_check() -> int:
     print(f"Target Database : {masked_db}")
 
     try:
-        engine = create_engine(database_url, pool_pre_ping=True)
+        engine = create_engine(sqlalchemy_url, pool_pre_ping=True)
         with engine.connect() as conn:
             row = conn.execute(
                 text(
