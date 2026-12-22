@@ -1,0 +1,19 @@
+# ==============================================================================
+# NEXUS GLOBAL IMPACT ANALYTICS — PYTHON DEPENDENCIES
+# Cross-platform compatible (Windows Local Development & Render Linux Cloud)
+# ==============================================================================
+
+# Data Ingestion & HTTP Resilience
+requests>=2.32.3,<3.0.0
+urllib3>=2.2.2,<3.0.0
+
+# Tabular Processing & Excel Integration
+pandas>=2.2.2,<3.0.0
+openpyxl>=3.1.5,<4.0.0
+
+# Cloud Data Warehouse Connectivity (Neon Serverless PostgreSQL)
+psycopg2-binary>=2.9.9,<3.0.0
+SQLAlchemy>=2.0.31,<3.0.0
+
+# Environment & Secrets Governance
+python-dotenv>=1.0.1,<2.0.0

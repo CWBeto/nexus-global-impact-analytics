@@ -1,0 +1,47 @@
+# ==============================================================================
+# NEXUS GLOBAL IMPACT ANALYTICS — ENTERPRISE GITIGNORE
+# ==============================================================================
+
+# 1. Secrets, Credentials & Environment Variables (CRITICAL SECURITY)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service_account*.json
+.streamlit/secrets.toml
+
+# 2. Python Virtual Environments & Bytecode
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# 3. Raw Data Staging Cache & Heavy Unfiltered Dumps
+00_raw_data/_cache/
+*.tmp
+*.bak
+*.zip
+*.gz
+
+# 4. BI & Spreadsheet Temporary Lock Files (Excel, Power BI, Tableau)
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+~$*.docx
+*.pbit.tmp
+*.twb~
+
+# 5. Operating System & Editor Metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/settings.json
+.idea/
