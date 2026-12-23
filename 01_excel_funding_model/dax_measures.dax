@@ -1,0 +1,70 @@
+// ==============================================================================
+// NEXUS GLOBAL IMPACT ANALYTICS — DELIVERY 1: EXCEL POWER PIVOT DAX MEASURES
+// Target Engine   : Microsoft Excel Power Pivot (VertiPaq In-Memory Engine)
+// Locale Note     : Uses semicolon (;) argument separator matching pt-BR / es-419
+//                   Windows regional list separator settings.
+// ==============================================================================
+
+// ------------------------------------------------------------------------------
+// 1. Atomic Base Measures
+// ------------------------------------------------------------------------------
+
+// Host Table: Fact_Displacement | Format: Whole Number (#,##0)
+// Semi-Additive Stock Rule: Population is an annual stock (like a bank balance),
+// never summed across multiple years. Evaluates at MAX(Dim_Year[year]) in context.
+Total Displaced Persons :=
+VAR LatestYr = MAX(Dim_Year[year])
+RETURN
+CALCULATE(
+    SUM(Fact_Displacement[total_forcibly_displaced_in_country]);
+    Dim_Year[year] = LatestYr
+)
+
+// Host Table: Fact_ForeignAid | Format: Currency ($#,##0)
+Total Aid Disbursed (USD) :=
+SUM(Fact_ForeignAid[effective_disbursements_usd])
+
+
+// ------------------------------------------------------------------------------
+// 2. Executive KPI Measures
+// ------------------------------------------------------------------------------
+
+// Host Table: Fact_ForeignAid | Format: Currency ($#,##0.00)
+// Business Rule: Returns $0.00 when a country hosts displaced people (> 0)
+//                but received zero U.S. disbursements; returns BLANK() when
+//                displaced population is zero to suppress non-humanitarian rows.
+Funding per Displaced Person (USD) :=
+IF(
+    [Total Displaced Persons] > 0;
+    DIVIDE([Total Aid Disbursed (USD)] + 0; [Total Displaced Persons]; 0);
+    BLANK()
+)
+
+// Host Table: Fact_Displacement | Format: Percentage (0.0%)
+// Business Rule: Integer-year Time Intelligence using ALL(Dim_Year) so slicers
+//                on year or macro_period never block prior-year lookup.
+YoY Displacement Growth (%) :=
+VAR CurrentYr = MAX(Dim_Year[year])
+VAR CurrentPop = [Total Displaced Persons]
+VAR PrevPop =
+    CALCULATE(
+        [Total Displaced Persons];
+        ALL(Dim_Year);
+        Dim_Year[year] = CurrentYr - 1
+    )
+RETURN
+IF(
+    PrevPop > 0 && NOT(ISBLANK(CurrentPop));
+    DIVIDE(CurrentPop - PrevPop; PrevPop);
+    BLANK()
+)
+
+// Host Table: Fact_ClimateEnergy | Format: Decimal Number (0.000)
+// Unit: kg CO2 per International $ of PPP GDP
+// Business Rule: Weighted macroeconomic ratio (1 Mt = 1,000,000,000 kg) rather
+//                than unweighted country average, preserving regional rollups.
+CO2 Intensity per GDP :=
+DIVIDE(
+    SUM(Fact_ClimateEnergy[co2_emissions_mt]) * 1000000000;
+    SUM(Fact_ClimateEnergy[gdp])
+)
