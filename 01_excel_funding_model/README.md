@@ -1,42 +1,36 @@
-# Delivery 1 — Global Humanitarian Funding Gap & What-If Budget Simulator (Microsoft Excel)
+# Delivery 1 — NEXUS Smart Humanitarian & Climate Capital Allocation Engine (196 Sovereign States)
 
-An enterprise-grade financial allocation and stress-testing workbook covering **all 237 sovereign countries and territories (2015–2025)**, engineered to evaluate international aid adequacy against forced displacement surges and macroeconomic carbon intensity.
-
----
-
-## 1. Business Problem
-
-Multilateral humanitarian agencies (**UNHCR / UN**), government foreign-assistance bodies (**U.S. & Partner Governments**), and corporate ESG / capital-allocation boards (**Itaipu Binacional, ExxonMobil**) confront two recurring analytical failures in spreadsheet models:
-1. **Fragile `VLOOKUP` Silos & Unfiltered Stock Summations:** Disparate country naming conventions (`37` of `196` sovereign countries differ across UNHCR, USAID, and OWID), regional unallocated bureau codes (`$192.86B` across `32` non-country codes), negative accounting de-obligations, and accidental multi-year summation of population stocks corrupt executive metrics.
-2. **Blind Linear Budget Cuts/Increases:** Decision-makers need an interactive, all-country parametric simulator (`-20%` to `+30%`) to measure marginal human impact across **every sovereign territory**—not merely a static Top-10 snapshot.
+An executive decision-support and budget-reallocation engine in **Microsoft Excel**, integrating **seven official global authorities** across the **exact 196 Sovereign Nations (`2015`–`2025`)** to replace blind linear budget cuts with **budget-neutral, evidence-based capital reallocation**.
 
 ---
 
-## 2. Technical Architecture
+## 1. Why This Model Is Different (Executive Value Proposition)
 
-| Asset | Engineering Role |
+Most humanitarian and ESG spreadsheets merely multiply historical budgets by `-20%` or `+30%` and mix sovereign countries with `41` colonial island dependencies or missing GDP rows. This model introduces **three decision metrics rarely combined in one analytical engine**:
+
+1. **Canonical 196 Sovereign States Perimeter & `99.5%` Official Real GDP (`2015`–`2025`):** Enforces the `193` UN Member States + `PSE` (State of Palestine) + `XKX` (Kosovo) + `TWN` (Taiwan) = **`196` Sovereign Nations**, powered by **World Bank WDI (`NY.GDP.MKTP.PP.KD`, `NY.GDP.MKTP.KD`)** and **Penn World Table `10.01` (`rgdpo`)** to compute **`Macroeconomic Host Strain (Displaced Persons per $1 Billion of Real GDP)`**.
+2. **Multi-Donor Geopolitical Contagion (`U.S. Single-Donor Dependency %`):** Crosses **U.S. Bilateral Disbursements (`ForeignAssistance.gov`)** against **Total World Official Aid from ALL Donors (`OECD-DAC`)**, quantifying how much of a nation's *entire global lifeline* collapses under a unilateral U.S. budget cut.
+3. **Budget-Neutral Smart Reallocation & Climate Co-Financing Engine (`$0` Net Extra Cost):** Compares three live policy switches under any `-30%` to `+30%` U.S. budget shock:
+   - **Mode 1 — `Status Quo (Current Inertia)`:** Proportional cuts/increases preserving geopolitical misallocation.
+   - **Mode 2 — `Survival Triage (Floor First)`:** Guarantees the global all-donor survival floor (`$250/person`) across collapsed crises first before distributing residual funds.
+   - **Mode 3 — `NEXUS Smart Formula (GDP Strain + Crisis Velocity + Clean-Grid Bonus)`:** Reallocates marginal capital toward high-strain crises and classifies every nation into **5 concrete institutional instruments** (*Urgent Survival Triage*, *U.S.-Cut Backstop*, *Green-Grid Host Infrastructure Bonds*, *Humanitarian Solar Microgrid Retrofits*, or *Self-Financed OECD*).
+
+---
+
+## 2. Workbook Architecture (5 Integrated Sheets + Official Sources Ledger)
+
+| Sheet Tab | Functional Role |
 | :--- | :--- |
-| `nexus_humanitarian_funding_simulator.xlsx` | **5-Tab Enterprise Workbook:**<br>1. `Executive_Dashboard`: 1-page boardroom cockpit with 6 live KPI cards, Top-15 developing crisis spotlight, and 2 native charts.<br>2. `What_If_All_Countries`: Full **237-country** dynamic simulator reactive to Year (`2015`–`2025`), Budget Shock (`-20%` to `+30%`), and Survival Floor (`$/Person`) dropdowns.<br>3. `Scenario_Matrix_Stress_Test`: Multi-scenario sensitivity matrix (`-20%` to `+30%`) across all global geographic regions.<br>4. `Model_Country_Year_Data`: Balanced `2,607`-row conformed Country-Year panel (`iso3_code`, `year`).<br>5. `Data_Governance_Audit`: Documented DQ rules and locale-safe validation tables. |
-| `power_query_etl.m` | Performance-audited **Power Query (M)** pipeline implementing explicit `"en-US"` culture parsing, country-isolated `Table.Group + Table.FillDown` (LOCF GDP imputation for `2023`–`2025`), and `Table.Buffer` hash-join optimization. |
-| `dax_measures.dax` | **Power Pivot (VertiPaq) DAX Catalog** enforcing semi-additive stock logic for `Total Displaced Persons`, `YoY Displacement Growth (%)`, `Funding per Displaced Person (USD)`, and GDP-weighted `CO2 Intensity per GDP`. |
-| `build_excel_simulator.py` | Reproducible Python (`openpyxl`) build script generating and validating the complete workbook from `00_raw_data/`. |
-| `executive_policy_memo.md` | 1-page C-suite policy memorandum synthesizing empirical findings and fiscal recommendations. |
+| `Executive_Dashboard` | 1-page boardroom cockpit with 6 live decision KPIs (comparing Collapsed Crises in *Status Quo* vs. *Smart Policy*), Top-15 crisis decision matrix, and 2 native charts. |
+| `Smart_Simulator_196_States` | Full **196-sovereign-country** interactive engine driven by 4 amber controls: **Model Year (`2015`–`2025`)**, **U.S. Aid Shock (`-30%` to `+30%`)**, **Allocation Strategy (`Modes 1–3`)**, and **Global Survival Target (`$/Person`)**. |
+| `Policy_Comparison_Matrix` | Regional portfolio proof demonstrating `$0` net budget neutrality (`SUM(Capital Shift) = $0`) across continents. |
+| `Model_196_Sovereign_Panel` | Balanced `2,156`-row panel (`196 states × 11 years`) with full GDP provenance (`gdp_authoritative_source`). |
+| `Official_Data_Sources` | Institutional audit ledger with clickable hyperlinks, exact indicator codes, and completeness metrics for funders and auditors. |
 
 ---
 
-## 3. Three Key Quantitative Findings (2024 Benchmark Across All 237 Territories)
+## 3. Headline Empirical Findings (`2024` Sovereign Benchmark)
 
-1. **Severe Per-Capita Asymmetry Across Mega-Crises:** While **10 developing nations** concentrate **`61.57 million` forcibly displaced people (`49.4%` of global stock)**, **Ukraine (`$2,770.56` / person)** receives **49x more funding per displaced person** than **Sudan (`$56.15` / person across `12.40 million` displaced, `+23.8% YoY`)**, **41x more than Myanmar (`$66.67` / person, `+34.1% YoY`)**, and **38x more than Colombia (`$71.67` / person across `10.07 million` displaced, `+26.7% YoY`)**.
-2. **The `-20%` vs. `+30%` Linear Allocation Paradox (All `117` Developing Countries with Displacement):**
-   - At baseline (`0%`), **`17` developing nations** fall below the `$100/person` survival floor, representing a **`$2.03 billion`** planetary survival deficit.
-   - A **`-20%` budget cut** drags **4 more countries into critical deficit (`21` countries total)** and widens the survival gap to **`$2.64 billion`** (`+29.8%`).
-   - Conversely, an untargeted **`+30%` linear expansion (`+$10.97 billion` extra cost)** still leaves **`15` of the `17` critical countries below `$100/person`** (`$1.22 billion` unresolved gap). **Targeted floor-based allocation (`$2.03 billion`) closes 100% of critical deficits at 5.4x lower fiscal cost.**
-3. **Low-Carbon Latin American Hosts Under Strain:** **Brazil (`87.3%` renewable electricity, `0.154 kgCO2/$GDP`, `+19.2% YoY` displacement growth)** and **Colombia (`0.143 kgCO2/$GDP`)** sustain major regional displacement pressures with carbon intensities **3x–4x cleaner** than global conflict averages, yet receive `< $81` per displaced person.
-
----
-
-## 4. Strategic Recommendations
-
-- **Establish a `$2.03B` Minimum Survival Floor Pool:** Prioritize automatic top-up disbursements to countries below `$100` per displaced person before applying proportional increases elsewhere.
-- **Ring-Fence Rapidly Escalating Crises (`YoY > +15%`):** Shield Sudan, Myanmar, Colombia, and Latin American host corridors from across-the-board fiscal rescissions.
-- **Deploy Climate-Humanitarian Co-Financing:** Pair humanitarian grants with green municipal infrastructure financing in clean-grid host nations.
+- **Sudan's Hidden Macroeconomic Collapse:** Amid a `-39.3%` real GDP contraction (`$93.9B` PPP GDP in `2024`), Sudan carries **`132,026` displaced persons per `$1B` of GDP** (`12.40M` displaced, `+23.8% YoY`), yet receives only **`$163.17` per displaced person across ALL global donors combined (`OECD-DAC`)**—**7x less** than South Sudan (`$1,193.87`) or Haiti (`$1,170.56`).
+- **Single-Donor Vulnerability in the Americas & Levant:** **Colombia** (`10.07M` displaced, `$143.21/person` global aid) relies on Washington for **`50.0%` of its entire global aid**, while **Jordan** relies on Washington for **`62.8%`**.
+- **Clean-Grid Refugee Hosts vs. Diesel Conflict Camps:** **Brazil (`87.3%` renewable electricity)**, **Colombia (`61.3%`)**, **Peru (`60.1%`)**, **Uganda (`97.1%`)**, and **Ethiopia (`100%`)** absorb millions of displaced people on low-carbon hydro/renewable grids—prime candidates for **Green Host Infrastructure Bonds**—whereas fossil-locked crises (**South Sudan `1.8%` renewable, Syria `3.5%`, Chad `5.4%`, Yemen `11.2%`**) require **Solar Microgrid Retrofits** to slash UN diesel OPEX.

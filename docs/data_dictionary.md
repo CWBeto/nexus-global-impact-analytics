@@ -18,15 +18,18 @@ To enable seamless interoperability across **Microsoft Excel (Power Pivot)**, **
 
 ---
 
-## 2. Dataset Catalog Summary
+## 2. Dataset Catalog Summary (Canonical 196 Sovereign States Perimeter)
+
+All global country-level datasets enforce the **196 Sovereign States Perimeter** (`193` UN Member States + State of Palestine `PSE` + Kosovo `XKX` + Taiwan `TWN`), eliminating `41` non-sovereign overseas island dependencies and `32` regional bureau pseudo-codes.
 
 | File Name (`00_raw_data/`) | Rows | Columns | Primary Key (PK) | Official Upstream Source |
 | :--- | ---: | ---: | :--- | :--- |
-| `clean_unhcr_displacement_2015_2025.csv` | 2,272 | 20 | `(iso3_code, year)` | UNHCR Refugee Data Finder SDMX v0 API (`PopStatsOfficial`) |
-| `clean_unhcr_corridors_2015_2025.csv` | 59,530 | 10 | `(year, origin_iso3, asylum_iso3)` | UNHCR Refugee Data Finder SDMX v0 API (`PopStatsOfficial`) |
-| `clean_us_aid_country_2015_2025.csv` | 2,387 | 13 | `(iso3_code, year)` | U.S. Government ForeignAssistance.gov (`Country Summary`) |
+| `clean_unhcr_displacement_2015_2025.csv` | 2,092 | 20 | `(iso3_code, year)` | UNHCR Refugee Data Finder SDMX v0 API (`PopStatsOfficial`) |
+| `clean_unhcr_corridors_2015_2025.csv` | 57,922 | 10 | `(year, origin_iso3, asylum_iso3)` | UNHCR Refugee Data Finder SDMX v0 API (`PopStatsOfficial`) |
+| `clean_us_aid_country_2015_2025.csv` | 1,996 | 13 | `(iso3_code, year)` | U.S. Government ForeignAssistance.gov (`Country Summary`) |
 | `clean_us_aid_sector_2015_2025.csv` | 368 | 8 | `(year, sector_code)` | U.S. Government ForeignAssistance.gov (`Sector Summary`) |
-| `clean_owid_energy_co2_2015_2025.csv` | 2,554 | 29 | `(iso3_code, year)` | Our World in Data Official Catalogs (`owid_co2` & `owid_energy`) |
+| `clean_macro_oda_196_sovereign_2015_2025.csv` | 2,156 | 8 | `(iso3_code, year)` | World Bank WDI (`NY.GDP.MKTP.PP.KD`, `NY.GDP.MKTP.KD`), Penn World Table `10.01` & OECD-DAC Global Net ODA |
+| `clean_owid_energy_co2_2015_2025.csv` | 2,155 | 31 | `(iso3_code, year)` | Our World in Data (`owid_co2` & `owid_energy`) enriched with World Bank WDI GDP |
 | `clean_ibge_municipal_indicators.csv` | 5,571 | 17 | `(ibge_code)` | IBGE Localidades API v1 & SIDRA Aggregated API v3 (Tables `5938` & `6579`) |
 
 ---
