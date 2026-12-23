@@ -31,11 +31,13 @@ __pycache__/
 *.zip
 *.gz
 
-# 4. BI & Spreadsheet Temporary Lock Files (Excel, Power BI, Tableau)
+# 4. BI & Spreadsheet Temporary Lock Files & Local Study Clones
 ~$*.xlsx
 ~$*.xlsm
 ~$*.xls
 ~$*.docx
+*_PTBR.xlsx
+*.xlsx.xlsx
 *.pbit.tmp
 *.twb~
 
